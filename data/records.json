@@ -8824,6 +8824,33 @@
    "kind": "work",
    "text": "把 F 盘游戏截图按作品分进中文文件夹，做成每天凌晨两点自动跑一次的定时任务",
    "minutes": 34
+  },
+  {
+   "id": "log-d3eec719",
+   "cat": "log",
+   "date": "2026-11-29",
+   "time": "13:19",
+   "kind": "game",
+   "text": "游玩《蓝色星原 旅谣》约 140 分钟",
+   "minutes": 140
+  },
+  {
+   "id": "log-2ba6f170",
+   "cat": "log",
+   "date": "2026-11-29",
+   "time": "16:10",
+   "kind": "game",
+   "text": "游玩《绝区零》约 87 分钟",
+   "minutes": 87
+  },
+  {
+   "id": "log-09f69c3e",
+   "cat": "log",
+   "date": "2026-11-29",
+   "time": "20:17",
+   "kind": "game",
+   "text": "游玩《明日方舟：终末地》约 26 分钟",
+   "minutes": 26
   }
  ],
  "__ovCount": 20
