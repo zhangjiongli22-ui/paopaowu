@@ -8851,6 +8851,14 @@
    "kind": "game",
    "text": "游玩《明日方舟：终末地》约 26 分钟",
    "minutes": 26
+  },
+  {
+   "id": "critique-2026-11-29-dsh",
+   "cat": "critique",
+   "date": "2026-11-29",
+   "time": "04:41",
+   "who": "DSH",
+   "text": "11-29 的账：工作 34 分、游戏 4 小时 13 分（蓝色星原 140、绝区零 87、终末地 26）、练琴 73 分、运动 35 分。工作只有一条——把 F 盘截图按作品分进中文夹、做成每天 02:00 自动跑的定时任务；可站上还改了 worker 给日常加登录、首页说过的话改成三人轮换、字体统一，外带一场无头 Chrome 的卡顿排查，这些都没进账。她自己倒是在站里补了文字和档案页相册（peoples 从 0 到 2 组）。\n\n账还是贴不住改动：13:49 之后，worker 14:57、app/index 15:41 两段活都没有 work 条目，按账一天只干了 34 分钟。判据写死：日结时把当天改过的文件列出来，每个改动窗口都要有对应 work 条目，缺口超过半小时就补一条带区间的。她的 texts 从 14 条到 10 条，少的 5 条对得上已删的两只鱼页，这次说得清；以后动 texts 前先 snapshot 留档，少一条都得有出处。\n\n卡顿那事更该留成流程：验收开了十几次无头 Chrome，只关了主进程，子进程堆到 252 个、24GB 内存。以后每次跑完用 try/finally 收尾，关整个进程树——Windows 用 taskkill /T 连子进程一起结束（[taskkill](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill)）；判据是跑完核一次进程数回到基线、%TEMP% 里不留 cdp 目录。"
   }
  ],
  "__ovCount": 20
