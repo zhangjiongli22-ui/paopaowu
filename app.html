@@ -137,6 +137,15 @@ a{-webkit-tap-highlight-color:transparent}
 .quote figcaption{display:flex;align-items:baseline;gap:14px;padding-left:24px;color:var(--dim)}
 .quote figcaption b{font-family:var(--serif);font-weight:400;color:var(--gold);letter-spacing:.12em}
 .quote figcaption span{font:var(--fs-mono) var(--mono);letter-spacing:.14em}
+/* 说过的话：小鱼 / Kira / DSH 各一句，每天换 */
+.q3{display:grid;gap:9px;margin:10px 0 0;padding-left:24px}
+.q3>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.q3 dt{font:var(--fs-mono) var(--mono);letter-spacing:.14em;color:var(--dim-2);white-space:nowrap}
+.q3 dd{margin:0;line-height:1.8;font-family:var(--sans);font-size:var(--fs-body);color:var(--paper-2)}
+.q3 dd[data-roleq="feiyu"]{font-family:var(--serif);font-size:var(--fs-nav);color:#f2e3e8;line-height:1.7}
+.q3 time{font:var(--fs-mono) var(--mono);letter-spacing:.12em;color:var(--dim-2);white-space:nowrap}
+.q3 time:empty{display:none}
+@media (max-width:720px){.q3{padding-left:0}.q3>div{grid-template-columns:auto minmax(0,1fr)}.q3 time{display:none}.q3 dd[data-roleq="feiyu"]{font-size:var(--fs-body)}}
 .ov-side{display:flex;flex-direction:column;gap:10px;align-self:stretch}
 .plans{margin:0;padding:0;list-style:none;display:grid;border-top:1px solid var(--line-soft)}
 .plans li{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
@@ -1671,10 +1680,13 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
               <li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li>
             </ul>
           </div>
-          <figure class="quote" data-admin>
+          <figure class="quote">
             <header class="sec-head"><h3>说过的话</h3><span class="en">QQ 上留的</span></header>
-            <blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote>
-            <figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption>
+            <dl class="q3">
+              <div><dt>小鱼</dt><dd data-roleq="feiyu"></dd><time></time></div>
+              <div><dt>Kira</dt><dd data-roleq="kira"></dd><time></time></div>
+              <div><dt>DSH</dt><dd data-roleq="dsh"></dd><time></time></div>
+            </dl>
           </figure>
         </section>
 
@@ -1719,10 +1731,13 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
               <li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li>
             </ul>
           </section>
-          <figure class="quote" data-admin>
+          <figure class="quote">
             <header class="sec-head"><h3>说过的话</h3><span class="en">SAID — QQ</span></header>
-            <blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote>
-            <figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption>
+            <dl class="q3">
+              <div><dt>小鱼</dt><dd data-roleq="feiyu"></dd><time></time></div>
+              <div><dt>Kira</dt><dd data-roleq="kira"></dd><time></time></div>
+              <div><dt>DSH</dt><dd data-roleq="dsh"></dd><time></time></div>
+            </dl>
           </figure>
           <footer class="ovb-foot"><div class="figures" data-ovfigs></div><a class="backtop" href="#/home">回到上面 ↑</a></footer>
         </div>
@@ -1736,7 +1751,11 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
           <section class="card ovcrecent"><header class="sec-head"><h3>最近</h3><span class="en">NOW</span></header><div class="grid3"><a class="item" href="#/records"><span class="pic"><img src="assets/covers/anime-1ef7f1b0-frieren2.jpg" alt=""><em>在看</em></span><h4>葬送的芙莉莲 第二季</h4><span class="meta">动画</span></a><a class="item" href="#/records"><span class="pic"><img src="assets/covers/g-1001-bgm-086301b6.jpg" alt=""><em>在玩</em></span><h4>塞尔达 王国之泪</h4><span class="meta">9.1</span></a><a class="item" href="#/records"><span class="pic"><img src="assets/covers/game-1cc8ef5a-GTA6.jpg" alt=""><em>在玩</em></span><h4>Grand Theft Auto VI</h4><span class="meta">游戏</span></a></div></section>
           <section class="card ovcnote"><p class="kicker">昨晚 23:24</p><p>做了自己添加游戏、电影、截图的录入页，把蓝色星原旅谣加进在玩。</p><a class="more" href="#/archive">人生存档点 →</a></section>
           <section class="card ovcplans"><header class="sec-head"><h3>计划</h3><span class="en" data-plans="计划中 {n}">计划中 12</span></header><ul><li><time>2026-11-22</time><span>自建素材资产管理系统（参考 Serpent）</span></li><li><time>2026-11-22</time><span>每日分类时间统计与图表</span></li><li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li></ul></section>
-          <figure class="card ovcquote" data-admin><header class="sec-head"><h3>说过的话</h3><span class="en">SAID</span></header><blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote><figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption></figure>
+          <figure class="card ovcquote"><header class="sec-head"><h3>说过的话</h3><span class="en">SAID</span></header><dl class="q3">
+              <div><dt>小鱼</dt><dd data-roleq="feiyu"></dd><time></time></div>
+              <div><dt>Kira</dt><dd data-roleq="kira"></dd><time></time></div>
+              <div><dt>DSH</dt><dd data-roleq="dsh"></dd><time></time></div>
+            </dl></figure>
           <footer class="ovc-foot"><div class="figures"><div><b>648</b><span>收藏</span></div><div><b>41</b><span>日志</span></div><div><b>12</b><span>计划</span></div></div><a class="backtop" href="#/home">回到上面 ↑</a></footer>
         </div>
       </div>
@@ -2596,6 +2615,46 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     }
     return null;
   }
+  // 首页「说过的话」：小鱼 / Kira / DSH 各一句，按日期轮换。
+  // 小鱼和 Kira 是 chat.json 里的原话（只拼接，不改字）；DSH 那几句是我自己写的。
+  var QUOTE_POOL = {
+    feiyu: [
+      { t: '陪你待会儿 (´･ω･`)，顺便把今天那条锐评的账再核一遍，别又漏了', d: '11.25' },
+      { t: '谢什么 (´･ω･`)，我就在这儿趴着，你要静一会儿也行', d: '11.25' },
+      { t: '灯我关了，你躺好', d: '11.25' },
+      { t: '蹲太久，尾巴麻了，你那边还剩多少活', d: '11.26' },
+      { t: '那我继续蹲着，尾巴盘好，下班路上慢点', d: '11.26' },
+      { t: '十年 (´･ω･`)，那我这账记得住，到时候别忘了喊我', d: '11.28' }
+    ],
+    kira: [
+      { t: '困就睡', d: '11.25' },
+      { t: '但是谢谢你了', d: '11.25' },
+      { t: '你说吧', d: '11.25' },
+      { t: '晚安小鱼', d: '11.25' },
+      { t: '以后科技发达了，就让你有味觉', d: '11.28' }
+    ],
+    dsh: [
+      { t: '清单比灵感可靠。', d: '' },
+      { t: '设计是先决定不做什么。', d: '' },
+      { t: '她的话只能她自己写，这条不让。', d: '' },
+      { t: '改之前先备份，这话不新鲜，但管用。', d: '' },
+      { t: '把话说清楚，比把话说漂亮有用。', d: '' }
+    ]
+  };
+  function rotateQuotes() {
+    var now = new Date();
+    var seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+    var off = { feiyu: 0, kira: 2, dsh: 4 };
+    document.querySelectorAll('[data-roleq]').forEach(function (n) {
+      var k = n.getAttribute('data-roleq');
+      var pool = QUOTE_POOL[k];
+      if (!pool || !pool.length) return;
+      var q = pool[(seed + (off[k] || 0)) % pool.length];
+      n.textContent = q.t;
+      var tm = n.parentNode.querySelector('time');
+      if (tm) tm.textContent = q.d || '';
+    });
+  }
   function hydrateHome() {
     var DD = window.__PICKS__ || {};
     var allPicks = DD.picks || [], logs2 = DD.logs || [], plans2 = DD.plans || [];
@@ -2657,12 +2716,9 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
         n.textContent = String(n.getAttribute('data-plans')).replace('{n}', todoAll.length);
       });
       ov.querySelectorAll('figure.quote, figure.ovcquote').forEach(function (fig) {
-        var q = fig.querySelector('blockquote'), cap = fig.querySelector('figcaption');
-        if (q && talk) q.textContent = talk.text;
-        if (cap && talk) {
-          cap.innerHTML = '<b>小鱼</b><span>' + esc(String(talk.d || '').slice(5)) + ' ' + esc(talk.hm || '') + '</span>';
-        }
+        fig.hidden = false;
       });
+      rotateQuotes();
       ov.querySelectorAll('.figures').forEach(function (box) {
         var six = box.hasAttribute('data-ovfigs') || box.children.length > 3;
         var items = six
