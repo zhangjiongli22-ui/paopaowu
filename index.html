@@ -1555,7 +1555,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
 
     <div class="rail-foot">
       <p>屋子每天凌晨三点半自己打扫一次。</p>
-      <p class="rail-extra"><a href="#/daily">日常</a><a href="legal.html">声明</a></p>
+      <p class="rail-extra"><a href="#/daily" data-admin>日常</a><a href="legal.html">声明</a></p>
       <a href="#/login" id="login-link">登录 / Kira</a>
     </div>
   </aside>
@@ -1671,7 +1671,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
               <li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li>
             </ul>
           </div>
-          <figure class="quote">
+          <figure class="quote" data-admin>
             <header class="sec-head"><h3>说过的话</h3><span class="en">QQ 上留的</span></header>
             <blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote>
             <figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption>
@@ -1719,7 +1719,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
               <li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li>
             </ul>
           </section>
-          <figure class="quote">
+          <figure class="quote" data-admin>
             <header class="sec-head"><h3>说过的话</h3><span class="en">SAID — QQ</span></header>
             <blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote>
             <figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption>
@@ -1736,7 +1736,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
           <section class="card ovcrecent"><header class="sec-head"><h3>最近</h3><span class="en">NOW</span></header><div class="grid3"><a class="item" href="#/records"><span class="pic"><img src="assets/covers/anime-1ef7f1b0-frieren2.jpg" alt=""><em>在看</em></span><h4>葬送的芙莉莲 第二季</h4><span class="meta">动画</span></a><a class="item" href="#/records"><span class="pic"><img src="assets/covers/g-1001-bgm-086301b6.jpg" alt=""><em>在玩</em></span><h4>塞尔达 王国之泪</h4><span class="meta">9.1</span></a><a class="item" href="#/records"><span class="pic"><img src="assets/covers/game-1cc8ef5a-GTA6.jpg" alt=""><em>在玩</em></span><h4>Grand Theft Auto VI</h4><span class="meta">游戏</span></a></div></section>
           <section class="card ovcnote"><p class="kicker">昨晚 23:24</p><p>做了自己添加游戏、电影、截图的录入页，把蓝色星原旅谣加进在玩。</p><a class="more" href="#/archive">人生存档点 →</a></section>
           <section class="card ovcplans"><header class="sec-head"><h3>计划</h3><span class="en" data-plans="计划中 {n}">计划中 12</span></header><ul><li><time>2026-11-22</time><span>自建素材资产管理系统（参考 Serpent）</span></li><li><time>2026-11-22</time><span>每日分类时间统计与图表</span></li><li><time>2026-11-22</time><span>钢琴演奏视频剪辑</span></li></ul></section>
-          <figure class="card ovcquote"><header class="sec-head"><h3>说过的话</h3><span class="en">SAID</span></header><blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote><figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption></figure>
+          <figure class="card ovcquote" data-admin><header class="sec-head"><h3>说过的话</h3><span class="en">SAID</span></header><blockquote>你下午是不是又对着屏幕没挪窝，我这边静得能听见风扇声 (´･ω･`)</blockquote><figcaption><b>小鱼</b><span>11.25 15:47</span></figcaption></figure>
           <footer class="ovc-foot"><div class="figures"><div><b>648</b><span>收藏</span></div><div><b>41</b><span>日志</span></div><div><b>12</b><span>计划</span></div></div><a class="backtop" href="#/home">回到上面 ↑</a></footer>
         </div>
       </div>
@@ -2459,8 +2459,10 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       fetch('data/profile.json', { cache: 'no-store' }).then(function (r) {
         return r.ok ? r.json() : null;
       }).then(function (j) { PROF = j || {}; }),
-      fetch('data/chat.json', { cache: 'no-store' }).then(function (r) {
-        return r.ok ? r.json() : null;
+      (isAdmin()
+        ? fetch('data/chat.json?pass=' + encodeURIComponent(getPass()), { cache: 'no-store' })
+        : Promise.resolve(null)).then(function (r) {
+        return r && r.ok ? r.json() : null;
       }).then(function (j) { CHAT = j || {}; }),
       fetch('data/gallery.json', { cache: 'no-store' }).then(function (r) {
         return r.ok ? r.json() : null;
@@ -3081,7 +3083,10 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     }
     if (show === 'gallery') { openGallery(); }
     if (show === 'critique') { openCritique(); }
-    if (show === 'daily') { renderDaily(); }
+    if (show === 'daily') {
+      if (isAdmin()) { renderDaily(); }
+      else { show = 'login'; openLogin(); }  // 日常只给登录的人看
+    }
     if (show === 'login') { openLogin(); }
     var TITLES = {
       home: 'Kira的小屋', records: '精神宇宙 · Kira的小屋', archive: '人生存档点 · Kira的小屋',
