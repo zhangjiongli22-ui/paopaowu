@@ -395,6 +395,9 @@ export default {
     }
 
     if (url.pathname === "/data/chat.json") {
+      // 日常对话只给登录的人看：没带密码直接 403
+      const p = url.searchParams.get("pass") || request.headers.get("x-pass") || "";
+      if (!p || (await shiftPass(p)) !== PASS_HASH) return jsonRes({ ok: false, error: "需要登录" }, 403);
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/data/chat.json?t=${Date.now()}`, { cf: { cacheEverything: false, cacheTtl: 0 } });
         return new Response(res.body, {
