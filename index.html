@@ -2431,6 +2431,20 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       });
     });
   }
+  // 图集有两个来源：records.gallery（她在站内换图/排序的结果）和 data/gallery.json（站外加图）。
+  // 以 records 的为准（保住她的改动），把 gallery.json 里多出来的按顺序接在后面。
+  function mergeGallery(base, extra) {
+    var out = [], seen = {};
+    (base || []).forEach(function (x) {
+      if (!x || !x.src || seen[x.src]) return;
+      seen[x.src] = 1; out.push(x);
+    });
+    (extra || []).forEach(function (x) {
+      if (!x || !x.src || seen[x.src]) return;
+      seen[x.src] = 1; out.push(x);
+    });
+    return out;
+  }
   function normRecords(raw) {
     var items = (raw && raw.items) || [];
     var MEDIA = { anime: 1, tv: 1, film: 1, game: 1, book: 1, manga: 1 };
@@ -2455,8 +2469,8 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
         if (raw && raw.imgpos && typeof raw.imgpos === 'object') { IMGPOS = raw.imgpos; applyImgPos(); }
         if (raw && Array.isArray(raw.gallery) && raw.gallery.length) {
           window.__PICKS__ = window.__PICKS__ || {};
-          window.__PICKS__.gallery = raw.gallery;
-          galList = raw.gallery.slice();
+          window.__PICKS__.gallery = mergeGallery(raw.gallery, window.__PICKS__.gallery);
+          galList = window.__PICKS__.gallery.slice();
           if (el('view-gallery') && el('view-gallery').classList.contains('on')) openGallery();
         }
         if (raw && raw.peoples && typeof raw.peoples === 'object') {
@@ -2487,13 +2501,14 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       }).then(function (j) {
         if (j && j.gallery && j.gallery.length) {
           window.__PICKS__ = window.__PICKS__ || {};
-          window.__PICKS__.gallery = j.gallery;
-          galList = j.gallery.slice();
+          window.__PICKS__.gallery = mergeGallery(window.__PICKS__.gallery, j.gallery);
+          galList = window.__PICKS__.gallery.slice();
           if (el('view-gallery') && el('view-gallery').classList.contains('on')) openGallery(true);
         }
       })
     ];
     return Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
+      galList = ((window.__PICKS__ && window.__PICKS__.gallery) || []).slice();
       hydrateHome();
       hydrateAuth();
       route();
