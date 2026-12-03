@@ -8964,6 +8964,15 @@
    "text": "哑铃弯举 15 分钟",
    "minutes": 15,
    "id": "log-dec7fa0f"
+  },
+  {
+   "id": "log-2026-12-03-dsh0",
+   "cat": "log",
+   "date": "2026-12-03",
+   "time": "19:08",
+   "kind": "work",
+   "text": "查桌宠开关点完还会弹 cmd 窗口的问题，翻了 pet_toggle 的 vbs 和 ps1 两版脚本",
+   "minutes": 7
   }
  ],
  "__ovCount": 20
