@@ -9007,6 +9007,15 @@
    "text": "跑步 20 分钟",
    "minutes": 20,
    "id": "log-03cccd0f"
+  },
+  {
+   "id": "log-6813462f",
+   "cat": "log",
+   "date": "2026-12-05",
+   "time": "10:18",
+   "kind": "game",
+   "text": "游玩《绝区零》约 261 分钟",
+   "minutes": 261
   }
  ],
  "__ovCount": 20
