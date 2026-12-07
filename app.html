@@ -2021,7 +2021,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
             </label>
             <label>开始时间<input name="started_on" type="date"></label>
             <label>完成时间<input name="finished_on" type="date"></label>
-            <label>评分（0–10）<input name="rating" type="number" min="0" max="10" step="0.1" placeholder="8.4"></label>
+            <label>评分（0–5）<input name="rating" type="number" min="0" max="5" step="0.5" placeholder="4.2"></label>
             <label class="full">简介<textarea name="desc" placeholder="一两句就够，别写成简介搬运。"></textarea></label>
             <label class="full">封面<input name="cover" type="file" accept="image/*"></label>
             <label class="full">截图<input name="shots" type="file" accept="image/*" multiple></label>
@@ -3216,8 +3216,14 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
   }
   function finishText(x) {
     if (x.finished_on) return String(x.finished_on).slice(0, 10);
-    if (DONE[x.status]) return startText(x);
+    if (x.rated_on) return String(x.rated_on).slice(0, 10);
     return '';
+  }
+  function todayLocal() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
   }
   function cardHtml(x) {
     var fin = finishText(x);
@@ -3371,7 +3377,8 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
         f.elements['status'].value = x.status || '在看';
         if (f.elements['started_on']) f.elements['started_on'].value = startText(x);
         if (f.elements['finished_on']) f.elements['finished_on'].value = finishText(x);
-        f.elements['rating'].value = (x.bgm_rating || x.rating || '');
+        var r10 = (x.rating != null && x.rating !== '') ? Number(x.rating) : (x.bgm_rating ? Number(x.bgm_rating) : null);
+        f.elements['rating'].value = (r10 == null) ? '' : Math.round(r10 / 2 * 10) / 10;
         f.elements['desc'].value = x.desc || '';
       }
     } else {
@@ -3401,7 +3408,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       desc: (f.elements['desc'].value || '').trim()
     };
     var rv = f.elements['rating'].value;
-    if (rv !== '') obj.rating = Number(rv);
+    if (rv !== '') obj.rating = Math.round(Number(rv) * 2 * 10) / 10;   // 表单 0–5 存成 0–10
     var coverFile = f.elements['cover'].files && f.elements['cover'].files[0];
     var shotFiles = Array.prototype.slice.call((f.elements['shots'] && f.elements['shots'].files) || []);
     if (btn) btn.disabled = true;
@@ -4188,7 +4195,9 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     var i = fmt.indexOf(cur);
     var next = fmt[(i + 1) % fmt.length];
     var payload = { id: x.id, status: next };
-    if (next === fmt[1]) payload.rated_on = null;
+    if (next === fmt[1]) { payload.rated_on = null; payload.finished_on = null; }
+    if (next === fmt[2]) payload.finished_on = todayLocal();   // 当天切成已看/已玩
+    if (next === fmt[0]) { payload.finished_on = null; payload.rated_on = null; }
     rateSave(payload, x);
   });
   el('d-note-del').addEventListener('click', function () {
