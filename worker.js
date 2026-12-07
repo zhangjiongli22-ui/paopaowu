@@ -179,6 +179,7 @@ export default {
         if (body.date) next.date = body.date;
         if (body.time) next.time = body.time;
         if ("rated_on" in body) next.rated_on = body.rated_on || null;
+        if ("finished_on" in body) next.finished_on = body.finished_on || null;
         if (body.pinned !== undefined && body.pinned !== null) next.pinned = !!body.pinned;
         all[id] = next;
         await env.RATINGS.put("overrides_all", JSON.stringify(all));
