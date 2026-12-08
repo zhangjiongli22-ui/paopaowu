@@ -1340,7 +1340,7 @@ figure:hover .ph-act,figure:focus-within .ph-act{opacity:1}
 /* 新的时间线索引 */
 .tl-rail{position:sticky;top:14px;align-self:start;display:block;max-height:calc(100vh - 130px);overflow:auto;padding-right:4px}
 .tl-rm{margin:0 0 2px}
-.tl-rm summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:9px 0 7px;border-bottom:1px solid var(--line-soft);font:500 13px/1.2 var(--serif);color:var(--paper)}
+.tl-rm summary{cursor:pointer;list-style:none;white-space:nowrap;display:flex;justify-content:space-between;padding:9px 0 7px;border-bottom:1px solid var(--line-soft);font:500 13px/1.2 var(--serif);color:var(--paper)}
 .tl-rm summary::-webkit-details-marker{display:none}
 .tl-rm[open] summary{color:var(--gold)}
 .tl-rd{position:relative;margin:2px 0 8px 4px;padding-left:12px;border-left:1px solid rgba(201,168,107,.22)}
@@ -1350,7 +1350,7 @@ figure:hover .ph-act,figure:focus-within .ph-act{opacity:1}
 .tl-rd a.on{color:var(--gold)}
 .tl-rd a.on::before{background:var(--gold)}
 .tl-rail a, .tl-rd a { text-decoration: none; }
-.tl-rail { scrollbar-width: none; }
+.tl-rail { scrollbar-width: none; overflow-x: hidden; }
 .tl-rail::-webkit-scrollbar { display: none; }
 .dt-day { text-decoration: none; }
 .tl-month{scroll-margin-top:76px}
