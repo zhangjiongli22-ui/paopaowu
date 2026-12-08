@@ -3352,6 +3352,8 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
   function renderTimeline(list) {
     var rows = [];
     list.forEach(function (x) {
+      var st = x.status || '';
+      if (st !== '看过' && st !== '玩过') return;
       var d = finishText(x);
       if (d) rows.push({ x: x, d: String(d).slice(0, 10) });
     });
