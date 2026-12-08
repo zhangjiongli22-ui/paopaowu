@@ -1323,6 +1323,18 @@ figure:hover .ph-act,figure:focus-within .ph-act{opacity:1}
 .tl-rail a:hover{color:var(--paper)}
 .tl-rail a.on{color:var(--gold);border-left-color:var(--gold)}
 .tl-days{min-width:0}
+/* 新的时间线索引 */
+.tl-rail{position:sticky;top:14px;align-self:start;display:block;max-height:calc(100vh - 130px);overflow:auto;padding-right:4px}
+.tl-rm{margin:0 0 2px}
+.tl-rm summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:9px 0 7px;border-bottom:1px solid var(--line-soft);font:500 13px/1.2 var(--serif);color:var(--paper)}
+.tl-rm summary::-webkit-details-marker{display:none}
+.tl-rm[open] summary{color:var(--gold)}
+.tl-rd{position:relative;margin:2px 0 8px 4px;padding-left:12px;border-left:1px solid rgba(201,168,107,.22)}
+.tl-rd a{position:relative;display:flex;align-items:baseline;gap:6px;padding:5px 0;color:var(--dim);font:var(--fs-mono) var(--mono);letter-spacing:.06em}
+.tl-rd a::before{content:"";position:absolute;left:-16px;top:50%;width:4px;height:4px;border-radius:50%;background:#2a313b;transform:translateY(-50%)}
+.tl-rd a em{font-style:normal;margin-left:auto;color:var(--dim-2)}
+.tl-rd a.on{color:var(--gold)}
+.tl-rd a.on::before{background:var(--gold)}
 .tl-month{scroll-margin-top:76px}
 @media (max-width:860px){
   .tl-cols{grid-template-columns:minmax(0,1fr);gap:0}
@@ -2590,7 +2602,11 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       list.innerHTML = '<p class="empty">这一类还没攒下什么，等她说。</p>';
       return;
     }
-    list.innerHTML = rows.map(function (b) {
+    var dayMap = {};
+    rows.forEach(function (b) { var k = String(b.d || ''); if (k) (dayMap[k] = dayMap[k] || []).push(b); });
+    var dayKeys = Object.keys(dayMap).sort().reverse();
+    var seenDay = {};
+    var blocksHtml = rows.map(function (b) {
       var turns = (b.turns || []).filter(function (t) {
         var s = String(t.text || '').trim();
         return s && !/^\[[^\]]*\]$/.test(s);
@@ -2601,11 +2617,17 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
           '<p class="turn-txt">' + esc(t.text || '').replace(/\n/g, '<br>') + '</p>' +
           '<span class="turn-hm">' + esc(t.hm || '') + '</span></div>';
       }).join('');
-      return '<article class="day-blk">' +
+      var dk = String(b.d || '');
+      var idAttr = '';
+      if (dk && !seenDay[dk]) { seenDay[dk] = 1; idAttr = ' id="dl-' + dk + '"'; }
+      return '<article class="day-blk"' + idAttr + '>' +
         '<header class="day-head"><time>' + esc(String(b.d || '').replace(/-/g, '.')) + ' ' + esc(b.hm || '') + '</time>' +
         '<span class="day-cat ' + esc(b.cat || 'daily') + '">' + esc((DCAT[b.cat] || DCAT.daily).name) + '</span></header>' +
         '<div class="day-turns">' + turns + '</div></article>';
     }).join('');
+    list.innerHTML = '<div class="tl-cols"><nav class="tl-rail" aria-label="按日期">' +
+      railHtml(dayKeys, dayMap, 'dl-') + '</nav><div class="tl-days">' + blocksHtml + '</div></div>';
+    bindRailSpy();
   }
 
   function dataDay() {
@@ -3274,6 +3296,45 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     }).join('');
   }
 
+  function railHtml(keys, map, prefix) {
+    var groups = {};
+    keys.forEach(function (k) { var m = String(k).slice(0, 7); (groups[m] = groups[m] || []).push(k); });
+    var months = Object.keys(groups).sort().reverse();
+    return months.map(function (m, i) {
+      var days = groups[m].map(function (k) {
+        return '<a href="#' + prefix + k + '" data-day="' + k + '"><span>' + String(k).slice(5).replace('-', '.') +
+          '</span><em>' + map[k].length + '</em></a>';
+      }).join('');
+      return '<details class="tl-rm"' + (i === 0 ? ' open' : '') + '><summary>' + m.slice(0, 4) + ' 年 ' +
+        Number(m.slice(5, 7)) + ' 月</summary><div class="tl-rd">' + days + '</div></details>';
+    }).join('');
+  }
+
+  function bindRailSpy() {
+    var rail = document.querySelector('.tl-rail');
+    if (!rail || !window.IntersectionObserver) return;
+    var links = rail.querySelectorAll('a[data-day]');
+    var targets = [];
+    links.forEach(function (a) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t) targets.push(t);
+    });
+    if (!targets.length) return;
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('on'); });
+        var link = rail.querySelector('a[href="#' + e.target.id + '"]');
+        if (link) {
+          link.classList.add('on');
+          var det = link.closest('details');
+          if (det && !det.open) det.open = true;
+        }
+      });
+    }, { rootMargin: '0px 0px -72% 0px', threshold: 0 });
+    targets.forEach(function (t) { obs.observe(t); });
+  }
+
   function renderTimeline(list) {
     var rows = [];
     list.forEach(function (x) {
@@ -3289,9 +3350,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     var map = {};
     rows.forEach(function (r) { (map[r.d] = map[r.d] || []).push(r); });
     var keys = Object.keys(map).sort().reverse();
-    var rail = keys.map(function (k) {
-      return '<a href="#tl-' + k + '" data-day="' + k + '"><span>' + k.slice(5) + '</span><em>' + map[k].length + '</em></a>';
-    }).join('');
+    var rail = railHtml(keys, map, 'tl-');
     var days = keys.map(function (k) {
       var dt = new Date(k + 'T00:00:00');
       var head = k.slice(0, 4) + ' 年 ' + Number(k.slice(5, 7)) + ' 月 ' + Number(k.slice(8, 10)) + ' 日';
@@ -3304,6 +3363,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     el('timeline').innerHTML = '<div class="tl-cols">' +
       '<nav class="tl-rail" aria-label="按日期"><span class="tl-rail-t">日期</span>' + rail + '</nav>' +
       '<div class="tl-days">' + days + '</div></div>';
+    bindRailSpy();
     el('timeline').querySelectorAll('.tl-rail a').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
