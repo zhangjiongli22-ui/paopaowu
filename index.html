@@ -3305,7 +3305,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
         return '<a href="#' + prefix + k + '" data-day="' + k + '"><span>' + String(k).slice(5).replace('-', '.') +
           '</span><em>' + map[k].length + '</em></a>';
       }).join('');
-      return '<details class="tl-rm"' + (i === 0 ? ' open' : '') + '><summary>' + m.slice(0, 4) + ' 年 ' +
+      return '<details class="tl-rm" open><summary>' + m.slice(0, 4) + ' 年 ' +
         Number(m.slice(5, 7)) + ' 月</summary><div class="tl-rd">' + days + '</div></details>';
     }).join('');
   }
