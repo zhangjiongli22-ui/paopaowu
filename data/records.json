@@ -9231,6 +9231,24 @@
    "bgm_id": 306429,
    "bgm_rating": 3.9,
    "cover": "assets/covers/anime-af1f1651-bgm.jpg"
+  },
+  {
+   "id": "log-2026-12-08-dsh0",
+   "cat": "log",
+   "date": "2026-12-08",
+   "time": "16:17",
+   "kind": "work",
+   "text": "把她的人格和说话规则按 12 月初的样子改回去，去掉最多三条的限制，让她把话说完",
+   "minutes": 209
+  },
+  {
+   "id": "log-2026-12-08-dsh1",
+   "cat": "log",
+   "date": "2026-12-08",
+   "time": "02:40",
+   "kind": "work",
+   "text": "把暂存的截图和动画、剧集补进 H 盘档案库，把分类目录对好",
+   "minutes": 41
   }
  ],
  "__ovCount": 20
