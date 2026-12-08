@@ -9249,6 +9249,24 @@
    "kind": "work",
    "text": "把暂存的截图和动画、剧集补进 H 盘档案库，把分类目录对好",
    "minutes": 41
+  },
+  {
+   "id": "log-e9cc1fd5",
+   "cat": "log",
+   "date": "2026-12-08",
+   "time": "18:47",
+   "kind": "game",
+   "text": "游玩《明日方舟：终末地》约 15 分钟",
+   "minutes": 15
+  },
+  {
+   "id": "log-791bef11",
+   "cat": "log",
+   "date": "2026-12-08",
+   "time": "19:02",
+   "kind": "game",
+   "text": "游玩《蓝色星原 旅谣》约 248 分钟",
+   "minutes": 248
   }
  ],
  "__ovCount": 20
