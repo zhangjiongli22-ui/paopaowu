@@ -1349,6 +1349,10 @@ figure:hover .ph-act,figure:focus-within .ph-act{opacity:1}
 .tl-rd a em{font-style:normal;margin-left:auto;color:var(--dim-2)}
 .tl-rd a.on{color:var(--gold)}
 .tl-rd a.on::before{background:var(--gold)}
+.tl-rail a, .tl-rd a { text-decoration: none; }
+.tl-rail { scrollbar-width: none; }
+.tl-rail::-webkit-scrollbar { display: none; }
+.dt-day { text-decoration: none; }
 .tl-month{scroll-margin-top:76px}
 @media (max-width:860px){
   .tl-cols{grid-template-columns:minmax(0,1fr);gap:0}
