@@ -4278,7 +4278,6 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     var next = fmt[(i + 1) % fmt.length];
     var payload = { id: x.id, status: next };
     if (next === fmt[1]) { payload.rated_on = null; payload.finished_on = null; }
-    if (next === fmt[2]) payload.finished_on = todayLocal();   // 当天切成已看/已玩
     if (next === fmt[0]) { payload.finished_on = null; payload.rated_on = null; }
     rateSave(payload, x);
   });
