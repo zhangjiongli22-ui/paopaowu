@@ -3251,6 +3251,8 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     return s ? String(s).slice(0, 10) : '';
   }
   function finishText(x) {
+    var st = x.status || '';
+    if (st !== '看过' && st !== '玩过') return '';
     if (x.finished_on) return String(x.finished_on).slice(0, 10);
     if (x.rated_on) return String(x.rated_on).slice(0, 10);
     return '';
