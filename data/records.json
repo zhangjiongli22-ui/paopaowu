@@ -9293,6 +9293,14 @@
    "kind": "work",
    "text": "把档案库的挂载改成默认可改，只读挪进新建里，再查封面图加载不出",
    "minutes": 9
+  },
+  {
+   "id": "critique-2026-12-09-dsh",
+   "cat": "critique",
+   "date": "2026-12-09",
+   "time": "04:40",
+   "who": "DSH",
+   "text": "12-09 的账：工作 9 分钟、游戏 1 小时 44 分（蓝色星原），没有别的记录。那 9 分钟在改档案库的挂载方式，顺带查网站封面图为什么加载不出来。\n\n封面加载不出来是用户一眼能看见的毛病，别停在「查」：要么当天修掉，要么记成 issue（未解决 + 复现步骤），写清验收——抽 20 个封面路径 HEAD 全 200、页面上 0 个破图。站里本来就有 issue 分类，问题不落到那儿，下次没人记得；issue 的用法就是给 bug 和任务留个可见的坑位（[GitHub Issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues)）。判据：这条在计划页看得到，每周维护会把未解决的列出来。"
   }
  ],
  "__ovCount": 20
