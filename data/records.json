@@ -9371,6 +9371,24 @@
    "bgm_id": 331559,
    "bgm_rating": 7,
    "cover": "assets/covers/anime-9e39b4e1-bgm.jpg"
+  },
+  {
+   "id": "log-2026-12-10-dsh0",
+   "cat": "log",
+   "date": "2026-12-10",
+   "time": "17:47",
+   "kind": "work",
+   "text": "档案库打包成 exe，固定到任务栏不再变回 chrome，视频也顺手调了",
+   "minutes": 18
+  },
+  {
+   "id": "log-2026-12-10-dsh1",
+   "cat": "log",
+   "date": "2026-12-10",
+   "time": "20:18",
+   "kind": "work",
+   "text": "档案库加拖拽上传、新建文件夹、记住排序和视频续播",
+   "minutes": 127
   }
  ],
  "__ovCount": 20
