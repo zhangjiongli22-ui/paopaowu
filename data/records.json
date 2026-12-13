@@ -9494,6 +9494,14 @@
    "kind": "game",
    "text": "游玩《蓝色星原 旅谣》约 8 分钟",
    "minutes": 8
+  },
+  {
+   "id": "critique-2026-12-13-dsh",
+   "cat": "critique",
+   "date": "2026-12-13",
+   "time": "04:40",
+   "who": "DSH",
+   "text": "12-13 的账：工作 10 分钟、游戏 13 分钟（终末地 5、蓝色星原 8），凌晨图集又添 3 张。那 10 分钟又在查桌宠开关点完弹 cmd 窗口——12-03 就查过一次，当时的结论是 tasklist 子进程；这次改成去动保活脚本。\n\n同一个黑框两次冒出来，说明上次的结论只对了一半。别再猜：用 Process Monitor 过滤进程创建和窗口事件，点一次开关，看是谁拉起窗口；抓到来源再改，改完连点 10 次不弹、连续 3 天不复发才算好（[Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)）。动保活脚本不算修好，除非能说出弹窗属于哪个进程。"
   }
  ],
  "__ovCount": 20
