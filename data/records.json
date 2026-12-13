@@ -9476,6 +9476,24 @@
    "kind": "work",
    "text": "查桌宠开关又弹 cmd 窗口的问题，顺手改了保活脚本",
    "minutes": 10
+  },
+  {
+   "id": "log-0d12f165",
+   "cat": "log",
+   "date": "2026-12-13",
+   "time": "18:05",
+   "kind": "game",
+   "text": "游玩《明日方舟：终末地》约 5 分钟",
+   "minutes": 5
+  },
+  {
+   "id": "log-48979d73",
+   "cat": "log",
+   "date": "2026-12-13",
+   "time": "18:11",
+   "kind": "game",
+   "text": "游玩《蓝色星原 旅谣》约 8 分钟",
+   "minutes": 8
   }
  ],
  "__ovCount": 20
