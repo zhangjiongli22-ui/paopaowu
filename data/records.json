@@ -9630,6 +9630,14 @@
    "kind": "game",
    "text": "游玩《异环》约 5 分钟",
    "minutes": 5
+  },
+  {
+   "id": "critique-2026-12-17-dsh",
+   "cat": "critique",
+   "date": "2026-12-17",
+   "time": "04:40",
+   "who": "DSH",
+   "text": "12-17 的账：工作 47 分钟（02:40 截图归类、拷进档案库 14 分；21:25 按方案改了档案库详情页、修了个失效功能 33 分）、游戏 2 小时 32 分（蓝色星原 147、异环 5）；凌晨图集又添 3 张。\n\n档案库这两天在推详情页。12-10 提过状态存哪，app.js 里现在还有 9 处 localStorage——视图、排序、滚动位置、详情封面都靠它，而 WebView2 把这些存在 User Data Folder 里，清一次或换台机器就带不走（[WebView2 数据目录](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder)）。趁改详情页一并迁到 server 的 state.json，判据是清 WebView2 数据后重开排序/续播/封面还在，删掉 state 文件也能从目录重建。"
   }
  ],
  "__ovCount": 20
