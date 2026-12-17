@@ -9612,6 +9612,24 @@
    "kind": "work",
    "text": "跑截图归类，把新截图从暂存拷进档案库",
    "minutes": 14
+  },
+  {
+   "id": "log-a4171fdd",
+   "cat": "log",
+   "date": "2026-12-17",
+   "time": "17:50",
+   "kind": "game",
+   "text": "游玩《蓝色星原 旅谣》约 147 分钟",
+   "minutes": 147
+  },
+  {
+   "id": "log-4ca9f02f",
+   "cat": "log",
+   "date": "2026-12-17",
+   "time": "19:06",
+   "kind": "game",
+   "text": "游玩《异环》约 5 分钟",
+   "minutes": 5
   }
  ],
  "__ovCount": 20
