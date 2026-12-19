@@ -9668,6 +9668,15 @@
    "time": "17:41",
    "finished_on": "2026-12-18",
    "cover": "assets/covers/film-482ad8c7-dmv.jpg"
+  },
+  {
+   "id": "log-a65a9b08",
+   "cat": "log",
+   "date": "2026-12-19",
+   "time": "11:57",
+   "kind": "game",
+   "text": "游玩《蓝色星原 旅谣》约 75 分钟",
+   "minutes": 75
   }
  ],
  "__ovCount": 20
