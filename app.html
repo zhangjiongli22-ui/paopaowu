@@ -1592,7 +1592,7 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
     </nav>
 
     <div class="rail-foot">
-      <p>屋子每天凌晨三点半自己打扫一次。</p>
+      <p>屋子不再自动更新，记下的都还在。</p>
       <p class="rail-extra"><a href="#/daily" data-admin>日常</a><a href="legal.html">声明</a></p>
       <a href="#/login" id="login-link">登录 / Kira</a>
     </div>
@@ -2000,9 +2000,9 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
       <div class="page">
         <header class="page-head">
           <div>
-            <p class="kicker">SCN.<b>06</b> — DAILY CRITIQUE</p>
-            <h1>小鱼的每日锐评</h1>
-            <p class="lead">每天记下了什么，也顺手对新的计划说两句。她写上面，我在下面接。</p>
+            <p class="kicker">SCN.<b>06</b> — CRITIQUE</p>
+            <h1>小鱼的锐评</h1>
+            <p class="lead">她自己写的，都留在这里。</p>
           </div>
           <p class="count" id="crit-count">—</p>
         </header>
@@ -3004,7 +3004,10 @@ img[data-img="home.feiyu"]{transform:translate(4.0%,-8.999999999999996%) scale(1
   }
   function renderCritique() {
     var D = window.__PICKS__ || {};
-    var list = (D.critiques || []).slice();
+    // 2026-12-22：停掉 DSH 每天自动写的账本，锐评页只留人自己写的；数据一条没删，只是不在这儿显示。
+    var list = (D.critiques || []).filter(function (x) {
+      return !(x.who === 'DSH' && /^critique-\d{4}-\d{2}-\d{2}-dsh$/.test(String(x.id || '')));
+    });
     var orderKey = function (x) {
       var t = String(x.time || ''), hh = parseInt(t.slice(0, 2), 10), mm = parseInt(t.slice(3, 5), 10);
       if (isNaN(hh)) hh = 0; if (isNaN(mm)) mm = 0;
